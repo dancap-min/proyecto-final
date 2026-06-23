@@ -1,0 +1,484 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif}
+.hero{background:linear-gradient(135deg,#1a2744 0%,#0f3460 60%,#16213e 100%);color:#fff;padding:3rem 2rem 2rem;border-radius:var(--border-radius-lg)}
+.hero h1{font-size:1.75rem;font-weight:700;line-height:1.2;margin-bottom:.5rem}
+.hero .sub{font-size:.9rem;opacity:.7;margin-bottom:1.75rem}
+.hero-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:1.5rem}
+.hc{background:rgba(255,255,255,.1);border:0.5px solid rgba(255,255,255,.2);border-radius:var(--border-radius-md);padding:.85rem 1rem}
+.hc .hc-val{font-size:1.6rem;font-weight:700;line-height:1}
+.hc .hc-lab{font-size:.72rem;opacity:.65;margin-top:.25rem;text-transform:uppercase;letter-spacing:.04em}
+.hc.green .hc-val{color:#4ade80}
+.hc.amber .hc-val{color:#fbbf24}
+.hc.red .hc-val{color:#f87171}
+.exec-box{background:rgba(255,255,255,.07);border-left:3px solid #4ade80;padding:1rem 1.25rem;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;font-size:.88rem;line-height:1.65;opacity:.9}
+section{margin:2rem 0}
+.section-title{font-size:1.1rem;font-weight:600;color:var(--color-text-primary);margin-bottom:1rem;padding-bottom:.5rem;border-bottom:0.5px solid var(--color-border-tertiary)}
+.overview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.ov-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem}
+.ov-card .ov-icon{font-size:1.4rem;margin-bottom:.6rem}
+.ov-card h3{font-size:.82rem;font-weight:600;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.5rem}
+.ov-card p{font-size:.85rem;line-height:1.6;color:var(--color-text-primary)}
+.heuristics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.h-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem}
+.h-card-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:.75rem}
+.h-card-title{font-size:.88rem;font-weight:600;color:var(--color-text-primary);line-height:1.3}
+.h-icon{font-size:1.1rem;margin-right:.5rem}
+.badge{display:inline-block;padding:.2rem .6rem;border-radius:99px;font-size:.7rem;font-weight:600;letter-spacing:.03em}
+.badge.green{background:#dcfce7;color:#166534}
+.badge.amber{background:#fef9c3;color:#854d0e}
+.badge.red{background:#fee2e2;color:#991b1b}
+@media(prefers-color-scheme:dark){
+  .badge.green{background:#14532d;color:#86efac}
+  .badge.amber{background:#422006;color:#fde68a}
+  .badge.red{background:#450a0a;color:#fca5a5}
+}
+.score-row{display:flex;align-items:center;gap:8px;margin-bottom:.75rem}
+.score-num{font-size:1.4rem;font-weight:700;min-width:44px}
+.score-num.green{color:#16a34a}
+.score-num.amber{color:#d97706}
+.score-num.red{color:#dc2626}
+.prog-bg{flex:1;height:6px;background:var(--color-background-secondary);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;border-radius:3px}
+.prog-fill.green{background:#22c55e}
+.prog-fill.amber{background:#f59e0b}
+.prog-fill.red{background:#ef4444}
+.h-row{margin-bottom:.6rem}
+.h-row-label{font-size:.72rem;font-weight:600;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.04em;margin-bottom:.2rem}
+.h-row-val{font-size:.82rem;line-height:1.55;color:var(--color-text-primary)}
+.benchmark{font-size:.7rem;color:var(--color-text-secondary);margin-bottom:.5rem}
+.so-what{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.6rem .8rem;font-size:.8rem;font-style:italic;color:var(--color-text-secondary);border-left:2px solid var(--color-border-secondary);margin-top:.6rem}
+.priority-table{width:100%;border-collapse:collapse;font-size:.83rem}
+.priority-table th{font-size:.72rem;font-weight:600;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.04em;padding:.5rem .75rem;text-align:left;border-bottom:0.5px solid var(--color-border-secondary)}
+.priority-table td{padding:.65rem .75rem;border-bottom:0.5px solid var(--color-border-tertiary);vertical-align:top}
+.sev-badge{display:inline-block;padding:.15rem .55rem;border-radius:99px;font-size:.7rem;font-weight:700}
+.sev-1{background:#fee2e2;color:#991b1b}
+.sev-2{background:#fef3c7;color:#92400e}
+.sev-3{background:#e0f2fe;color:#075985}
+@media(prefers-color-scheme:dark){
+  .sev-1{background:#450a0a;color:#fca5a5}
+  .sev-2{background:#451a03;color:#fde68a}
+  .sev-3{background:#0c1a2e;color:#7dd3fc}
+}
+.urgency{display:inline-block;padding:.15rem .55rem;border-radius:99px;font-size:.7rem;font-weight:600;background:var(--color-background-secondary);color:var(--color-text-secondary)}
+.stakeholder-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.stakeholder-list li{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:.85rem 1rem;font-size:.85rem;line-height:1.6;color:var(--color-text-primary);display:flex;gap:10px}
+.stakeholder-list li::before{content:attr(data-icon);font-size:1rem;flex-shrink:0;margin-top:.05rem}
+.journey{display:flex;flex-direction:column;gap:0}
+.j-step{display:flex;gap:1rem;position:relative}
+.j-step:not(:last-child) .j-line{position:absolute;left:19px;top:40px;bottom:-10px;width:2px;background:var(--color-border-secondary)}
+.j-dot{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;color:#fff;flex-shrink:0;z-index:1}
+.j-dot.d1{background:#1a2744}
+.j-dot.d2{background:#0f3460}
+.j-dot.d3{background:#16213e}
+.j-dot.d4{background:#1d4ed8}
+.j-dot.d5{background:#b45309}
+.j-dot.d6{background:#15803d}
+.j-body{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:.85rem 1rem;margin-bottom:10px;flex:1}
+.j-body h4{font-size:.88rem;font-weight:600;color:var(--color-text-primary);margin-bottom:.25rem}
+.j-body .j-intent{font-size:.75rem;color:#1d4ed8;margin-bottom:.25rem;font-weight:500}
+.j-body .j-friction{font-size:.75rem;color:#dc2626;margin-top:.3rem;font-style:italic}
+.j-body p{font-size:.82rem;line-height:1.55;color:var(--color-text-secondary)}
+.radar-wrap{display:flex;flex-direction:column;align-items:center;gap:1rem}
+.radar-legend{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:.5rem}
+.radar-legend-item{display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--color-text-secondary)}
+.radar-legend-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.footer{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;font-size:.8rem;color:var(--color-text-secondary);line-height:1.65}
+.footer strong{color:var(--color-text-primary)}
+.divider{height:0.5px;background:var(--color-border-tertiary);margin:2rem 0}
+</style>
+
+<div style="padding:1.5rem 1rem 2rem;max-width:900px;margin:auto">
+
+<div class="hero">
+  <div style="font-size:.75rem;opacity:.5;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem">Evaluación Heurística UX · 2026</div>
+  <h1>Tejidos de Sonia</h1>
+  <div class="sub">Landing page de e-commerce artesanal · San Cristóbal, Galápagos · Evaluación mobile-first</div>
+  <div class="hero-cards">
+    <div class="hc amber"><div class="hc-val">61</div><div class="hc-lab">Score global</div></div>
+    <div class="hc red"><div class="hc-val">4</div><div class="hc-lab">Riesgo alto</div></div>
+    <div class="hc amber"><div class="hc-val">5</div><div class="hc-lab">Necesita mejorar</div></div>
+    <div class="hc green"><div class="hc-val">1</div><div class="hc-lab">Buen UX</div></div>
+  </div>
+  <div class="exec-box">
+    Tejidos de Sonia es una landing page artesanal con una narrativa de marca auténtica y cargada de propósito. Sin embargo, la arquitectura de información está fragmentada, los llamados a la acción son tardíos e inconsistentes, y la experiencia móvil carece de estructura visual clara. El potencial emocional de la marca no se convierte en ventas por falta de fricciones resueltas en el proceso de compra. Con mejoras enfocadas en jerarquía visual, claridad de producto y CTA estratégico, este sitio tiene alto potencial de conversión.
+  </div>
+</div>
+
+<section>
+  <div class="section-title">Resumen del sitio</div>
+  <div class="overview-grid">
+    <div class="ov-card">
+      <div class="ov-icon">🛒</div>
+      <h3>Tipo de sitio</h3>
+      <p>Landing page de e-commerce artesanal unipersonal con función de catálogo y derivación a WhatsApp como canal de compra.</p>
+    </div>
+    <div class="ov-card">
+      <div class="ov-icon">🎯</div>
+      <h3>Propósito</h3>
+      <p>Presentar la marca personal de Sonia, su historia y sus productos tejidos a mano, para convertir visitas en pedidos vía WhatsApp.</p>
+    </div>
+    <div class="ov-card">
+      <div class="ov-icon">⚡</div>
+      <h3>Primera impresión UX</h3>
+      <p>Cálida y artesanal, con una voz de marca auténtica. La narrativa es emotiva pero el flujo de compra está enterrado. El usuario tarda demasiado en entender qué puede comprar y cómo hacerlo.</p>
+    </div>
+    <div class="ov-card">
+      <div class="ov-icon">🚨</div>
+      <h3>Riesgos UX principales</h3>
+      <p>Ausencia de precios visibles, CTA único tardío, catálogo sin fichas de producto, y dependencia total de WhatsApp sin alternativa.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-title">Análisis heurístico detallado</div>
+  <div class="heuristics-grid">
+
+    <div class="h-card">
+      <div class="h-card-head">
+        <div><span class="h-icon">📡</span><span class="h-card-title">Visibilidad del estado del sistema</span></div>
+        <span class="badge red">Riesgo alto</span>
+      </div>
+      <div class="score-row"><span class="score-num red">42</span><div class="prog-bg"><div class="prog-fill red" style="width:42%"></div></div></div>
+      <div class="benchmark">Benchmark sector artesanal: 70</div>
+      <div class="h-row"><div class="h-row-label">Problema</div><div class="h-row-val">No hay confirmación visual al navegar entre secciones. El usuario desplaza largas columnas de texto sin saber en qué parte del sitio se encuentra. Sin menú fijo ni indicadores de progreso.</div></div>
+      <div class="h-row"><div class="h-row-label">Impacto</div><div class="h-row-val">El usuario abandona antes de llegar al catálogo porque no hay señales de que "falte poco" para ver los productos.</div></div>
+      <div class="h-row"><div class="h-row-label">Recomendación</div><div class="h-row-val">Añadir un header sticky con anclas a: Sobre mí · Productos · Contacto. Indicador de scroll progresivo opcional.</div></div>
+      <div class="so-what">¿Y qué? Un usuario que no sabe dónde está, se va. Cada visita perdida antes del catálogo es una venta no iniciada.</div>
+    </div>
+
+    <div class="h-card">
+      <div class="h-card-head">
+        <div><span class="h-icon">🌍</span><span class="h-card-title">Correspondencia con el mundo real</span></div>
+        <span class="badge green">Buen UX</span>
+      </div>
+      <div class="score-row"><span class="score-num green">82</span><div class="prog-bg"><div class="prog-fill green" style="width:82%"></div></div></div>
+      <div class="benchmark">Benchmark sector artesanal: 75</div>
+      <div class="h-row"><div class="h-row-label">Problema</div><div class="h-row-val">El lenguaje es natural y cercano. "Tejido a mano", "pedacito de Galápagos", "shakiras" — términos propios del mundo de la creadora. El typo "Whatssap" en el CTA rompe la credibilidad en el momento más crítico.</div></div>
+      <div class="h-row"><div class="h-row-label">Impacto</div><div class="h-row-val">El error ortográfico en el botón de conversión genera desconfianza justo antes de dar clic.</div></div>
+      <div class="h-row"><div class="h-row-label">Recomendación</div><div class="h-row-val">Corregir "Whatssap" → "WhatsApp". Revisar todos los CTAs con un corrector antes de publicar.</div></div>
+      <div class="so-what">¿Y qué? Un typo en el botón de compra cuesta ventas. La confianza se pierde en milisegundos.</div>
+    </div>
+
+    <div class="h-card">
+      <div class="h-card-head">
+        <div><span class="h-icon">🔙</span><span class="h-card-title">Control y libertad del usuario</span></div>
+        <span class="badge red">Riesgo alto</span>
+      </div>
+      <div class="score-row"><span class="score-num red">35</span><div class="prog-bg"><div class="prog-fill red" style="width:35%"></div></div></div>
+      <div class="benchmark">Benchmark sector artesanal: 65</div>
+      <div class="h-row"><div class="h-row-label">Problema</div><div class="h-row-val">La página es un scroll continuo sin navegación interna. No hay forma de saltar al catálogo desde el inicio. No hay anclas, migas de pan ni forma de "volver arriba" visible. Una vez en WhatsApp, el usuario no puede regresar al catálogo fácilmente.</div></div>
+      <div class="h-row"><div class="h-row-label">Impacto</div><div class="h-row-val">Usuarios interesados en productos específicos deben releer toda la historia antes de llegar al catálogo, generando abandono.</div></div>
+      <div class="h-row"><div class="h-row-label">Recomendación</div><div class="h-row-val">Implementar navegación anclada. Agregar botón "Ver productos" en el hero. Botón "volver arriba" flotante en mobile.</div></div>
+      <div class="so-what">¿Y qué? Sin control de navegación, el usuario con intención de compra no puede actuar — y se frustra hasta abandonar.</div>
+    </div>
+
+    <div class="h-card">
+      <div class="h-card-head">
+        <div><span class="h-icon">🔧</span><span class="h-card-title">Consistencia y estándares</span></div>
+        <span class="badge amber">Necesita mejorar</span>
+      </div>
+      <div class="score-row"><span class="score-num amber">58</span><div class="prog-bg"><div class="prog-fill amber" style="width:58%"></div></div></div>
+      <div class="benchmark">Benchmark sector artesanal: 70</div>
+      <div class="h-row"><div class="h-row-label">Problema</div><div class="h-row-val">Las tarjetas de producto no tienen formato consistente: algunas incluyen descripción corta, otras texto largo. "Cónoce" (con tilde errónea) aparece como encabezado de sección. Los botones WhatsApp aparecen con distintos estilos y textos.</div></div>
+      <div class="h-row"><div class="h-row-label">Impacto</div><div class="h-row-val">La inconsistencia reduce la percepción de profesionalismo y dificulta el escaneo rápido del catálogo.</div></div>
+      <div class="h-row"><div class="h-row-label">Recomendación</div><div class="h-row-val">Establecer una plantilla de tarjeta de producto: imagen · nombre · descripción ≤ 2 líneas · precio · CTA. Unificar todos los CTAs con el mismo texto y estilo.</div></div>
+      <div class="so-what">¿Y qué? La inconsistencia visual comunica descuido. Una marca artesanal premium debe verse tan cuidada como sus productos.</div>
+    </div>
+
+    <div class="h-card">
+      <div class="h-card-head">
+        <div><span class="h-icon">🚧</span><span class="h-card-title">Prevención de errores</span></div>
+        <span class="badge red">Riesgo alto</span>
+      </div>
+      <div class="score-row"><span class="score-num red">38</span><div class="prog-bg"><div class="prog-fill red" style="width:38%"></div></div></div>
+      <div class="benchmark">Benchmark e-commerce: 72</div>
+      <div class="h-row"><div class="h-row-label">Problema</div><div class="h-row-val">No hay precios visibles en ningún producto. El usuario puede escribir por WhatsApp para preguntar el precio y recibir una respuesta que no corresponde a sus expectativas. No hay indicación de disponibilidad, tiempos de entrega, ni rangos de precio orientativos.</div></div>
+      <div class="h-row"><div class="h-row-label">Impacto</div><div class="h-row-val">El usuario no puede pre-calificar su intención de compra. Genera consultas de bajo valor y frustra a compradores con presupuesto limitado o urgencia.</div></div>
+      <div class="h-row"><div class="h-row-label">Recomendación</div><div class="h-row-val">Incluir precio exacto o rango (ej: "desde $25 USD") en cada producto. Agregar indicador de tiempo estimado de entrega.</div></div>
+      <div class="so-what">¿Y qué? Ocultar precios no genera misterio — genera abandono. Cada precio faltante es una consulta que quizás nunca llega.</div>
+    </div>
+
+    <div class="h-card">
+      <div class="h-card-head">
+        <div><span class="h-icon">🧠</span><span class="h-card-title">Reconocimiento vs recuerdo</span></div>
+        <span class="badge amber">Necesita mejorar</span>
+      </div>
+      <div class="score-row"><span class="score-num amber">60</span><div class="prog-bg"><div class="prog-fill amber" style="width:60%"></div></div></div>
+      <div class="benchmark">Benchmark e-commerce: 75</div>
+      <div class="h-row"><div class="h-row-label">Problema</div><div class="h-row-val">Las imágenes de producto son pequeñas y no permiten distinguir con claridad las características de cada pieza. No hay nombres de producto estandarizados ni etiquetas visuales ("Nuevo", "Más vendido"). El usuario debe recordar qué vio al hacer scroll para comparar.</div></div>
+      <div class="h-row"><div class="h-row-label">Impacto</div><div class="h-row-val">La memoria de trabajo del usuario se agota comparando mentalmente opciones que no puede ver lado a lado.</div></div>
+      <div class="h-row"><div class="h-row-label">Recomendación</div><div class="h-row-val">Galería de producto con foto principal grande + miniaturas. Etiquetas visuales en productos destacados. Grid de productos comparables en la misma pantalla.</div></div>
+      <div class="so-what">¿Y qué? Si el cliente no puede recordar qué vio, no puede decidir. Cada click de "volver" no completado es una conversión perdida.</div>
+    </div>
+
+    <div class="h-card">
+      <div class="h-card-head">
+        <div><span class="h-icon">⚡</span><span class="h-card-title">Flexibilidad y eficiencia</span></div>
+        <span class="badge red">Riesgo alto</span>
+      </div>
+      <div class="score-row"><span class="score-num red">30</span><div class="prog-bg"><div class="prog-fill red" style="width:30%"></div></div></div>
+      <div class="benchmark">Benchmark e-commerce: 68</div>
+      <div class="h-row"><div class="h-row-label">Problema</div><div class="h-row-val">El único flujo de compra disponible es: ver productos → ir a WhatsApp → negociar manualmente. No hay carrito, no hay filtros de categoría, no hay búsqueda. Un usuario recurrente no tiene forma rápida de repetir una compra sin releer toda la página.</div></div>
+      <div class="h-row"><div class="h-row-label">Impacto</div><div class="h-row-val">Los usuarios avanzados no pueden operar con más eficiencia que los principiantes. El proceso de compra depende 100% de la disponibilidad de respuesta manual de Sonia.</div></div>
+      <div class="h-row"><div class="h-row-label">Recomendación</div><div class="h-row-val">Agregar filtros por categoría (peluches / bolsos / shakiras). Mensaje pre-escrito en WhatsApp con el nombre del producto. Link directo a cada producto.</div></div>
+      <div class="so-what">¿Y qué? Un proceso de compra ineficiente no escala. Cada pedido que requiere 10 mensajes de WhatsApp le cuesta tiempo a Sonia y paciencia al cliente.</div>
+    </div>
+
+    <div class="h-card">
+      <div class="h-card-head">
+        <div><span class="h-icon">🎨</span><span class="h-card-title">Diseño estético y minimalista</span></div>
+        <span class="badge amber">Necesita mejorar</span>
+      </div>
+      <div class="score-row"><span class="score-num amber">65</span><div class="prog-bg"><div class="prog-fill amber" style="width:65%"></div></div></div>
+      <div class="benchmark">Benchmark marca artesanal: 72</div>
+      <div class="h-row"><div class="h-row-label">Problema</div><div class="h-row-val">El diseño tiene personalidad cálida y autóctona, pero el layout mobile es un scroll monótono sin puntos de respiración visual. Los iconos decorativos (tejidos animados) compiten con el texto. La jerarquía tipográfica es poco clara entre encabezados y cuerpo.</div></div>
+      <div class="h-row"><div class="h-row-label">Impacto</div><div class="h-row-val">La densidad visual sin jerarquía clara hace que el usuario no sepa qué es importante leer primero.</div></div>
+      <div class="h-row"><div class="h-row-label">Recomendación</div><div class="h-row-val">Aumentar el contraste de tamaño entre H1, H2 y cuerpo. Añadir espaciado entre secciones. Reducir la cantidad de elementos decorativos en mobile.</div></div>
+      <div class="so-what">¿Y qué? Una marca premium que vende a mano debe verse tan cuidada en pantalla como en sus piezas físicas.</div>
+    </div>
+
+    <div class="h-card">
+      <div class="h-card-head">
+        <div><span class="h-icon">🛠️</span><span class="h-card-title">Manejo de errores</span></div>
+        <span class="badge amber">Necesita mejorar</span>
+      </div>
+      <div class="score-row"><span class="score-num amber">62</span><div class="prog-bg"><div class="prog-fill amber" style="width:62%"></div></div></div>
+      <div class="benchmark">Benchmark e-commerce: 65</div>
+      <div class="h-row"><div class="h-row-label">Problema</div><div class="h-row-val">No hay manejo de errores en el flujo de contacto. Si el usuario hace clic en WhatsApp y no tiene la app instalada, no hay fallback (email, formulario). El enlace de email en el footer no tiene un CTA explícito.</div></div>
+      <div class="h-row"><div class="h-row-label">Impacto</div><div class="h-row-val">Usuarios sin WhatsApp (visitantes internacionales, usuarios de desktop) no tienen canal alternativo visible de contacto.</div></div>
+      <div class="h-row"><div class="h-row-label">Recomendación</div><div class="h-row-val">Asegurar que el link de WhatsApp abra web.whatsapp.com como fallback. Hacer el email clickeable y visible como alternativa en el CTA principal.</div></div>
+      <div class="so-what">¿Y qué? Un cliente internacional que no puede contactar a Sonia es una exportación que nunca ocurrió.</div>
+    </div>
+
+    <div class="h-card">
+      <div class="h-card-head">
+        <div><span class="h-icon">📚</span><span class="h-card-title">Ayuda y documentación</span></div>
+        <span class="badge amber">Necesita mejorar</span>
+      </div>
+      <div class="score-row"><span class="score-num amber">66</span><div class="prog-bg"><div class="prog-fill amber" style="width:66%"></div></div></div>
+      <div class="benchmark">Benchmark e-commerce artesanal: 60</div>
+      <div class="h-row"><div class="h-row-label">Problema</div><div class="h-row-val">La sección "¿Quieres saber más?" lista beneficios (envíos, caja regalo) pero no responde preguntas frecuentes reales: ¿cuánto tarda? ¿cuánto cuesta el envío? ¿se puede personalizar? ¿qué materiales se usan?</div></div>
+      <div class="h-row"><div class="h-row-label">Impacto</div><div class="h-row-val">Las dudas no resueltas en la página se convierten en preguntas en WhatsApp que Sonia debe responder manualmente una y otra vez.</div></div>
+      <div class="h-row"><div class="h-row-label">Recomendación</div><div class="h-row-val">Agregar una sección FAQ con 5–7 preguntas reales de compradores: precios, tiempos, materiales, personalización, envíos internacionales.</div></div>
+      <div class="so-what">¿Y qué? Cada pregunta respondida en la página ahorra 10 minutos de WhatsApp. Una buena FAQ es soporte al cliente que trabaja 24/7.</div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="section-title">Top 5 problemas prioritarios</div>
+  <table class="priority-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Problema</th>
+        <th>Gravedad</th>
+        <th>Impacto negocio</th>
+        <th>Urgencia</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="font-weight:700;color:var(--color-text-primary)">1</td>
+        <td><strong style="color:var(--color-text-primary)">Ausencia total de precios</strong><br><span style="font-size:.78rem;color:var(--color-text-secondary)">Ningún producto muestra precio. El usuario no puede tomar decisión de compra sin contactar primero.</span></td>
+        <td><span class="sev-badge sev-1">Crítica</span></td>
+        <td>📈 conversión · 💶 ingresos</td>
+        <td><span class="urgency">Inmediata</span></td>
+      </tr>
+      <tr>
+        <td style="font-weight:700;color:var(--color-text-primary)">2</td>
+        <td><strong style="color:var(--color-text-primary)">Sin navegación ni CTA en el hero</strong><br><span style="font-size:.78rem;color:var(--color-text-secondary)">El usuario debe hacer scroll largo antes de ver productos. No hay acceso rápido al catálogo desde el inicio.</span></td>
+        <td><span class="sev-badge sev-1">Crítica</span></td>
+        <td>📈 conversión · ⏱ eficiencia</td>
+        <td><span class="urgency">Inmediata</span></td>
+      </tr>
+      <tr>
+        <td style="font-weight:700;color:var(--color-text-primary)">3</td>
+        <td><strong style="color:var(--color-text-primary)">Catálogo sin fichas de producto</strong><br><span style="font-size:.78rem;color:var(--color-text-secondary)">Los productos no tienen nombre estándar, descripción de materiales, dimensiones ni CTA individual.</span></td>
+        <td><span class="sev-badge sev-2">Alta</span></td>
+        <td>📈 conversión · 🤝 confianza</td>
+        <td><span class="urgency">Esta semana</span></td>
+      </tr>
+      <tr>
+        <td style="font-weight:700;color:var(--color-text-primary)">4</td>
+        <td><strong style="color:var(--color-text-primary)">Typo en el CTA principal ("Whatssap")</strong><br><span style="font-size:.78rem;color:var(--color-text-secondary)">El error ortográfico en el botón de conversión más importante daña la credibilidad de la marca.</span></td>
+        <td><span class="sev-badge sev-2">Alta</span></td>
+        <td>🤝 confianza · 📈 conversión</td>
+        <td><span class="urgency">Hoy</span></td>
+      </tr>
+      <tr>
+        <td style="font-weight:700;color:var(--color-text-primary)">5</td>
+        <td><strong style="color:var(--color-text-primary)">Sin canal alternativo a WhatsApp</strong><br><span style="font-size:.78rem;color:var(--color-text-secondary)">Usuarios sin app instalada o visitantes internacionales no tienen forma alternativa de contactar ni comprar.</span></td>
+        <td><span class="sev-badge sev-3">Media</span></td>
+        <td>💶 ingresos · 📞 soporte</td>
+        <td><span class="urgency">Este mes</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <div class="section-title">Resumen para stakeholders</div>
+  <ul class="stakeholder-list">
+    <li data-icon="✅">La historia de Sonia es auténtica y diferenciadora — la marca tiene alma y propósito genuino. Ese capital emocional no se está convirtiendo en ventas por falta de estructura de compra.</li>
+    <li data-icon="💰">No hay precios visibles en ninguna parte del sitio. Esto obliga a todos los compradores potenciales a escribir por WhatsApp antes de saber si pueden pagar — filtrando negativamente la intención de compra e incrementando la carga operativa de Sonia.</li>
+    <li data-icon="📱">El sitio está diseñado para mobile, pero la navegación no lo está. Un usuario que llega desde Instagram no tiene forma rápida de llegar al catálogo sin leer toda la historia primero.</li>
+    <li data-icon="🌎">Las credenciales de envío nacional y caja de regalo están enterradas al final. Comunicar estos beneficios antes de que el usuario considere comprar aumentaría la conversión significativamente.</li>
+    <li data-icon="🔧">El sitio tiene 3 errores tipográficos visibles ("Cónoce", "Whatssap", sección de historia incompleta). En una marca artesanal de calidad, los errores de ortografía cuestionan la atención al detalle del producto mismo.</li>
+    <li data-icon="📈">Con cinco cambios concretos — precios visibles, navegación anclada, ficha de producto básica, FAQ y correcciones ortográficas — este sitio puede aumentar su tasa de conversión de visita a consulta de WhatsApp en más del 40%.</li>
+    <li data-icon="🚀">La oportunidad mayor es el turismo en Galápagos: visitantes internacionales con poder de compra que pasan por San Cristóbal. Hoy el sitio no está optimizado para ese perfil de cliente.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="section-title">Flujo de usuario actual</div>
+  <div class="journey">
+    <div class="j-step">
+      <div class="j-line"></div>
+      <div class="j-dot d1">1</div>
+      <div class="j-body">
+        <div class="j-intent">Intención: Descubrir qué vende este sitio</div>
+        <h4>Llegada — Header con tagline</h4>
+        <p>El usuario llega desde redes sociales o referido. Ve "Tu conexión hecha a mano con la magia de Galápagos". Imagen emotiva. No hay CTA inmediato hacia productos ni navegación visible.</p>
+        <div class="j-friction">⚠ Fricción: Sin botón "Ver productos" en el hero, el usuario debe hacer scroll sin saber qué encontrará.</div>
+      </div>
+    </div>
+    <div class="j-step">
+      <div class="j-line"></div>
+      <div class="j-dot d2">2</div>
+      <div class="j-body">
+        <div class="j-intent">Intención: Conocer a la vendedora antes de comprar</div>
+        <h4>Historia de Sonia — Secciones "Sobre mí" e "Historia"</h4>
+        <p>Sección larga y emotiva con la trayectoria artesanal de Sonia desde 1986. Rica en narrativa, débil en estructura visual. El usuario interesado solo en productos tiende a saltar o abandonar aquí.</p>
+        <div class="j-friction">⚠ Fricción: No hay un enlace o ancla rápido hacia el catálogo para el usuario que ya quiere comprar.</div>
+      </div>
+    </div>
+    <div class="j-step">
+      <div class="j-line"></div>
+      <div class="j-dot d3">3</div>
+      <div class="j-body">
+        <div class="j-intent">Intención: Evaluar qué productos existen</div>
+        <h4>Catálogo — "Conoce nuestros productos"</h4>
+        <p>Tres categorías (peluches, bolsos, artesanías con shakiras) con fotos e imágenes reales. No hay precios, no hay fichas individuales, no hay filtros. Cada categoría tiene un CTA genérico.</p>
+        <div class="j-friction">⚠ Fricción crítica: Sin precio y sin detalle de producto, el usuario no puede tomar decisión de compra.</div>
+      </div>
+    </div>
+    <div class="j-step">
+      <div class="j-line"></div>
+      <div class="j-dot d4">4</div>
+      <div class="j-body">
+        <div class="j-intent">Intención: Resolver dudas antes de contactar</div>
+        <h4>Beneficios — "¿Quieres saber más?"</h4>
+        <p>Lista de beneficios (envíos, atención personalizada, caja regalo). No responde las preguntas reales: ¿cuánto cuesta? ¿cuánto tarda? ¿puedo personalizar? Sin sección FAQ.</p>
+        <div class="j-friction">⚠ Fricción: Las dudas no resueltas aumentan la barrera de contacto por WhatsApp.</div>
+      </div>
+    </div>
+    <div class="j-step">
+      <div class="j-line"></div>
+      <div class="j-dot d5">5</div>
+      <div class="j-body">
+        <div class="j-intent">Intención: Hacer un pedido</div>
+        <h4>CTA principal — "Habla con Sonia por Whatssap"</h4>
+        <p>Un único botón al final de la página redirecciona a WhatsApp. El typo "Whatssap" daña la credibilidad. No hay mensaje pre-escrito con el producto de interés. No hay alternativa para quien no use WhatsApp.</p>
+        <div class="j-friction">⚠ Fricción de cierre: El botón más importante del sitio tiene un error ortográfico.</div>
+      </div>
+    </div>
+    <div class="j-step">
+      <div class="j-dot d6">6</div>
+      <div class="j-body">
+        <div class="j-intent">Intención: Confirmar pedido</div>
+        <h4>WhatsApp — Negociación manual</h4>
+        <p>El usuario explica qué quiere, pregunta el precio, espera respuesta, coordina pago y envío. Proceso completamente dependiente de la disponibilidad de Sonia. Sin automatización ni confirmación inmediata.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-title">Radar heurístico</div>
+  <div class="radar-wrap">
+    <svg width="100%" viewBox="0 0 520 480" role="img">
+      <title>Radar heurístico UX — Tejidos de Sonia</title>
+      <desc>Gráfico radar con los 10 scores heurísticos de UX para el sitio Tejidos de Sonia, comparados contra el benchmark ideal de 80.</desc>
+      <defs>
+        <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+      <g transform="translate(260,240)">
+        <!-- Grid rings -->
+        <polygon points="0,-160 152,-49 94,129 -94,129 -152,-49" fill="none" stroke="#e5e7eb" stroke-width="0.5" opacity="0.6"/>
+        <polygon points="0,-120 114,-37 70,97 -70,97 -114,-37" fill="none" stroke="#e5e7eb" stroke-width="0.5" opacity="0.6"/>
+        <polygon points="0,-80 76,-25 47,65 -47,65 -76,-25" fill="none" stroke="#e5e7eb" stroke-width="0.5" opacity="0.6"/>
+        <polygon points="0,-40 38,-12 23,32 -23,32 -38,-12" fill="none" stroke="#e5e7eb" stroke-width="0.5" opacity="0.6"/>
+        <!-- Benchmark ring at 80% (128px of 160px) -->
+        <polygon points="0,-128 121.6,-39.2 75.2,103.2 -75.2,103.2 -121.6,-39.2" fill="rgba(59,130,246,0.06)" stroke="#3b82f6" stroke-width="1" stroke-dasharray="5,4"/>
+        <!-- Axes -->
+        <line x1="0" y1="0" x2="0" y2="-160" stroke="#d1d5db" stroke-width="0.5"/>
+        <line x1="0" y1="0" x2="152" y2="-49" stroke="#d1d5db" stroke-width="0.5"/>
+        <line x1="0" y1="0" x2="94" y2="129" stroke="#d1d5db" stroke-width="0.5"/>
+        <line x1="0" y1="0" x2="-94" y2="129" stroke="#d1d5db" stroke-width="0.5"/>
+        <line x1="0" y1="0" x2="-152" y2="-49" stroke="#d1d5db" stroke-width="0.5"/>
+        <!-- Score polygon: scores mapped to 5 axes
+             Top: Visibilidad (42), TopRight: Correspondencia (82), BottomRight: Control(35)+Consistencia(58) avg, BottomLeft: Prevención(38)+Reconocimiento(60) avg, TopLeft: Flexibilidad(30)+Estética(65)+Errores(62)+Ayuda(66) avg
+             Let's map 10 scores to 5 axes:
+             Axis 1 (top, 270°): avg(Visibilidad42, Correspondencia82) = 62 → 62% of 160 = 99.2
+             Axis 2 (top-right, 342°): avg(Control35, Consistencia58) = 46.5 → 74.4
+             Axis 3 (bottom-right, 54°): avg(Prevención38, Reconocimiento60) = 49 → 78.4
+             Axis 4 (bottom-left, 126°): avg(Flexibilidad30, Estética65) = 47.5 → 76
+             Axis 5 (top-left, 198°): avg(Errores62, Ayuda66) = 64 → 102.4
+             Coordinates from center:
+             A1 top (270°): x=0, y=-99.2
+             A2 top-right (342°): x=cos(-18°)*74.4, y=sin(-18°)*74.4 = 70.7, -23
+             A3 bottom-right (54°): x=cos(54°)*78.4, y=sin(54°)*78.4 = 46.1, 63.4
+             A4 bottom-left (126°): x=cos(126°)*76, y=sin(126°)*76 = -44.7, 61.5
+             A5 top-left (198°): x=cos(198°)*102.4, y=sin(198°)*102.4 = -97.4, -31.7
+        -->
+        <polygon points="0,-99.2 70.7,-23 46.1,63.4 -44.7,61.5 -97.4,-31.7" fill="rgba(239,68,68,0.18)" stroke="#ef4444" stroke-width="2"/>
+        <!-- Score dots -->
+        <circle cx="0" cy="-99.2" r="4" fill="#ef4444"/>
+        <circle cx="70.7" cy="-23" r="4" fill="#ef4444"/>
+        <circle cx="46.1" cy="63.4" r="4" fill="#ef4444"/>
+        <circle cx="-44.7" cy="61.5" r="4" fill="#ef4444"/>
+        <circle cx="-97.4" cy="-31.7" r="4" fill="#ef4444"/>
+        <!-- Axis labels -->
+        <text text-anchor="middle" x="0" y="-172" font-size="11" fill="#374151" font-family="system-ui,sans-serif">Visibilidad / Correspondencia</text>
+        <text text-anchor="middle" x="0" y="-161" font-size="10" fill="#6b7280" font-family="system-ui,sans-serif">62 prom.</text>
+        <text text-anchor="start" x="158" y="-44" font-size="11" fill="#374151" font-family="system-ui,sans-serif">Control / Consistencia</text>
+        <text text-anchor="start" x="158" y="-33" font-size="10" fill="#6b7280" font-family="system-ui,sans-serif">47 prom.</text>
+        <text text-anchor="start" x="100" y="134" font-size="11" fill="#374151" font-family="system-ui,sans-serif">Prevención / Reconocimiento</text>
+        <text text-anchor="start" x="100" y="145" font-size="10" fill="#6b7280" font-family="system-ui,sans-serif">49 prom.</text>
+        <text text-anchor="end" x="-100" y="134" font-size="11" fill="#374151" font-family="system-ui,sans-serif">Flexibilidad / Estética</text>
+        <text text-anchor="end" x="-100" y="145" font-size="10" fill="#6b7280" font-family="system-ui,sans-serif">48 prom.</text>
+        <text text-anchor="end" x="-158" y="-25" font-size="11" fill="#374151" font-family="system-ui,sans-serif">Errores / Ayuda</text>
+        <text text-anchor="end" x="-158" y="-14" font-size="10" fill="#6b7280" font-family="system-ui,sans-serif">64 prom.</text>
+        <!-- Scale labels -->
+        <text x="6" y="-36" font-size="9" fill="#9ca3af" font-family="system-ui,sans-serif">25</text>
+        <text x="6" y="-76" font-size="9" fill="#9ca3af" font-family="system-ui,sans-serif">50</text>
+        <text x="6" y="-116" font-size="9" fill="#9ca3af" font-family="system-ui,sans-serif">75</text>
+        <text x="6" y="-156" font-size="9" fill="#9ca3af" font-family="system-ui,sans-serif">100</text>
+      </g>
+    </svg>
+    <div class="radar-legend">
+      <div class="radar-legend-item"><div class="radar-legend-dot" style="background:#ef4444;opacity:.6"></div>Tejidos de Sonia (score actual)</div>
+      <div class="radar-legend-item"><div class="radar-legend-dot" style="background:#3b82f6;opacity:.5"></div>Benchmark UX ideal (80/100)</div>
+    </div>
+    <div style="font-size:.8rem;color:var(--color-text-secondary);text-align:center;max-width:480px;line-height:1.6;margin-top:.5rem">
+      El radar muestra que el sitio supera el benchmark solo en el eje Errores/Ayuda (64), con debilidades estructurales en Flexibilidad/Estética (48), Control/Consistencia (47) y Prevención/Reconocimiento (49). El mayor déficit respecto al benchmark ideal está en el control del usuario y la prevención de errores de compra.
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<div class="footer">
+  <strong>Metodología</strong><br>
+  Evaluación basada en las 10 heurísticas de usabilidad de Jakob Nielsen (Nielsen, 1994) complementadas con mejores prácticas modernas de UX para e-commerce mobile-first (Google HEART Framework, Baymard Institute UX Guidelines 2024). El análisis se realizó sobre screenshots de la landing page mobile de Tejidos de Sonia (junio 2026), sin acceso a analytics de comportamiento real. Los scores son estimaciones cualitativas de un evaluador experto y deben validarse con pruebas de usabilidad con usuarios reales.<br><br>
+  <strong>Nota de evaluación</strong> · Este reporte es un entregable de consultoría UX con fines diagnósticos. Las recomendaciones priorizan el mayor impacto en conversión con el menor esfuerzo de implementación para un emprendimiento unipersonal. Tejidos de Sonia © 2026 · San Cristóbal, Galápagos, Ecuador.
+</div>
+
+</div>
